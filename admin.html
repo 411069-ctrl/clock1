@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>時鐘管理 - 世界時鐘</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ 管理時區</h1>
+            <button class="back-btn" onclick="goToHome()">← 返回主頁</button>
+        </header>
+
+        <main>
+            <section class="admin-section">
+                <h2>新增時區</h2>
+                <div class="add-timezone-form">
+                    <div class="form-group">
+                        <label for="timezoneName">時區名稱:</label>
+                        <input 
+                            type="text" 
+                            id="timezoneName" 
+                            placeholder="例如: Asia/Taipei"
+                            onkeypress="handleFormKeypress(event)"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timezoneDisplay">顯示名稱:</label>
+                        <input 
+                            type="text" 
+                            id="timezoneDisplay" 
+                            placeholder="例如: 台北"
+                            onkeypress="handleFormKeypress(event)"
+                        >
+                    </div>
+
+                    <div class="button-group">
+                        <button class="auto-fill-btn" onclick="autoFillTimeZone()">📌 自動填入</button>
+                        <button class="add-btn" onclick="addTimeZone()">➕ 新增</button>
+                    </div>
+
+                    <div id="autoFillStatus" class="status-message"></div>
+                </div>
+            </section>
+
+            <section class="admin-section">
+                <h2>已新增的時區</h2>
+                <div id="timezoneList" class="timezone-list">
+                    <!-- 時區列表會動態插入這裡 -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
